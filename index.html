@@ -1,0 +1,184 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChaloNE – Heart of the North East</title>
+  <!-- Google Fonts for classical vibe -->
+  <link href="style.css" rel="stylesheet">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+    function toggleDescription(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>ChaloNE</h1>
+    <p>Heart of the North East</p>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="booking.php">Booking</a>
+  <a href="customer_login.php">Login</a>
+  <a href="user_register.php">Register</a>
+  <a href="admin_login.php">Admin Login</a>
+</nav>
+
+<section id="packages">
+  <h2>Luxury Travel Packages</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="travel gateway.jpg" alt="Luxury Getaway">
+      <h3>Luxury Getaway</h3>
+      <p>Escape to exotic destinations with private transfers, 5-star stays and VIP treatment.</p>
+    </div>
+    <div class="card">
+      <img src="explore.jpg" alt="Elite Explorer">
+      <h3>Elite Explorer</h3>
+      <p>For adventurers who crave class — curated experiences with first-class comfort.</p>
+    </div>
+    <div class="card">
+      <img src="oddsy.jpg" alt="Opulent Odyssey">
+      <h3>Opulent Odyssey</h3>
+      <p>Tour the globe with ultra-luxury cruises, fine dining and bespoke cultural events.</p>
+    </div>
+  </div>
+</section>
+
+<section id="midrange">
+  <h2>Midrange Packages</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="comfy.jpg" alt="Comfort Voyage">
+      <h3>Comfort Voyage</h3>
+      <p>Enjoy a balance of comfort and style with 4-star hotels and guided tours.</p>
+    </div>
+    <div class="card">
+      <img src="city.jpg" alt="City Explorer">
+      <h3>City Explorer</h3>
+      <p>Discover vibrant cities with expert guides and cozy boutique accommodations.</p>
+    </div>
+    <div class="card">
+      <img src="culture.jpg" alt="Cultural Journeys">
+      <h3>Cultural Journeys</h3>
+      <p>Immerse yourself in authentic local experiences with thoughtfully planned itineraries.</p>
+    </div>
+  </div>
+</section>
+
+<section id="budget">
+  <h2>Budget-Friendly Packages</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="smart.jpg" alt="Smart Traveler">
+      <h3>Smart Traveler</h3>
+      <p>Affordable adventures with great value accommodations and local transport.</p>
+    </div>
+    <div class="card">
+      <img src="explore.jpg" alt="Explorer Essentials">
+      <h3>Explorer Essentials</h3>
+      <p>Experience the must-see sights on a budget, with group tours and local guides.</p>
+    </div>
+    <div class="card">
+      <img src="backpack.jpg" alt="Backpacker Special">
+      <h3>Backpacker Special</h3>
+      <p>Perfect for adventurous souls looking to explore on a shoestring.</p>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <h2>Signature Features</h2>
+  <div class="grid">
+    <div class="card" onclick="toggleDescription('desc1')">
+      <img src="privateguide.jpg" alt="Private Guides">
+      <h3>Private Guides</h3>
+      <div id="desc1" class="description">Personal local guides offering VIP treatment and secret spots only locals know.</div>
+    </div>
+    <div class="card" onclick="toggleDescription('desc2')">
+      <img src="dine.jpg" alt="Gourmet Dining">
+      <h3>Gourmet Dining</h3>
+      <div id="desc2" class="description">Savor exclusive meals prepared by world-class chefs and Michelin-rated restaurants.</div>
+    </div>
+    <div class="card" onclick="toggleDescription('desc3')">
+      <img src="primum.jpg" alt="Hotels">
+      <h3>Premium Hotels</h3>
+      <div id="desc3" class="description">Stay in hand-selected 5-star hotels and private villas with royal treatment.</div>
+    </div>
+    <div class="card" onclick="toggleDescription('desc4')">
+      <img src="trailor.jpg" alt="Tailored">
+      <h3>Tailored Experiences</h3>
+      <div id="desc4" class="description">Every journey is custom-designed to match your lifestyle, taste, and budget.</div>
+    </div>
+  </div>
+</section>
+
+<section id="local">
+  <h2>Local Guides, Food &amp; Destinations</h2>
+  <div class="grid">
+    <div class="card" onclick="toggleDescription('desc5')">
+      <img src="loccalguidee.jpg" alt="Local Guides">
+      <h3>Local Guides</h3>
+      <div id="desc5" class="description">Meet passionate local experts who share hidden gems and authentic stories.</div>
+    </div>
+    <div class="card" onclick="toggleDescription('desc6')">
+      <img src="food.jpg" alt="Local Cuisine">
+      <h3>Local Cuisine</h3>
+      <div id="desc6" class="description">Taste the authentic flavors with curated street food tours and home-style dining.</div>
+    </div>
+    <div class="card" onclick="toggleDescription('desc7')">
+      <img src="hidden.jpg" alt="Hidden Destinations">
+      <h3>Hidden Destinations</h3>
+      <div id="desc7" class="description">Explore less-traveled paths and breathtaking sites away from the crowds.</div>
+    </div>
+  </div>
+</section>
+
+<section id="hotels">
+  <h2>Hotel Collection</h2>
+  <p style="text-align: center;">From royal palaces to boutique escapes, we partner with the best luxury hotels worldwide.</p>
+</section>
+
+<section id="cuisine">
+  <h2>World-Class Cuisine</h2>
+  <p style="text-align: center;">Explore culinary excellence from street food to signature tasting menus with sommelier service.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact Our Travel Experts</h2>
+  <p style="text-align: center;">Email: <strong>ChaloNE@gmail.com</strong> | Phone: +91 7636852797</p>
+</section>
+
+<footer>
+  © 2025 ChaloNE Travel. Crafted for Exclusive Journeys.
+</footer>
+
+
+
+</body></html>

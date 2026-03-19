@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Payment | ChaloNE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <style>
+    .pay-container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: #fffaf0;
+      padding: 30px;
+      border: 2px solid #d4af37;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(75,59,43,0.25);
+      text-align: center;
+    }
+    .pay-btn {
+      padding: 14px 24px;
+      background: #4b3b2b;
+      color: #d4af37;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 90%;
+    }
+    .pay-btn:hover { background: #3a2d20; }
+    .amount-box {
+      font-size: 28px;
+      color: #a67c00;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .popup-bg {
+      position: fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.7);
+      display: none; justify-content:center; align-items:center;
+    }
+    .popup-box {
+      background:#fffaf0; padding:30px; width:350px;
+      border-radius:10px; border:2px solid #d4af37; text-align:center;
+    }
+    input { width:100%; padding:10px; margin-bottom:12px; }
+  </style>
+</head>
+
+<body>
+<header>
+  <h1>ChaloNE</h1>
+  <p>Heart of the North East</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="booking.html">Booking</a>
+  <a href="payment.html">Payment</a>
+</nav>
+
+<div class="pay-container">
+  <h2>Secure Payment</h2>
+  <p>Please confirm your amount and choose payment method.</p>
+
+  <div class="amount-box">
+  ₹ <span id="payAmount">0</span>
+</div>
+
+<label style="font-size:18px; margin-top:20px; display:block;">
+  Enter Amount:
+  <input type="number" id="manualAmount" placeholder="Type amount here" style="padding:10px; margin-top:10px; width:200px; font-size:18px;">
+</label>
+
+  <h3 style="margin-top:30px;">Choose Payment Method</h3>
+
+  <button class="pay-btn" id="cardPayBtn">Pay with Credit/Debit Card (Fake)</button>
+  <button class="pay-btn" id="rzrPayBtn">Pay with Razorpay (Real)</button>
+</div>
+
+<script>
+  // Get bookingID
+  const params = new URLSearchParams(window.location.search);
+  const bookingID = params.get("id");
+  let amount = 0;
+
+  // Fetch amount from database
+  fetch("get_booking_amount.php?bookingID=" + bookingID)
+    .then(res => res.json())
+    .then(data => {
+      if(data.total){
+        amount = parseInt(data.total);
+        document.getElementById("payAmount").innerText = amount;
+      } else {
+        alert("Error loading booking amount");
+      }
+    });
+
+// Manual amount override
+const manualField = document.getElementById('manualAmount');
+manualField.addEventListener('input', function() {
+  amount = parseInt(this.value) || 0;
+  document.getElementById("payAmount").innerText = amount;
+});
+
+  // OPEN FAKE CARD POPUP
+  document.getElementById("cardPayBtn").onclick = () => {
+    document.getElementById("cardPopup").style.display = "flex";
+  };
+  function closeCard() {
+    document.getElementById("cardPopup").style.display = "none";
+  }
+
+  // FAKE SUCCESS HANDLER
+  document.getElementById("fakeCardPay").onclick = async () => {
+    await fetch("update_booking_status.php?bookingID=" + bookingID + "&status=Paid");
+    alert("Payment Confirmed!");
+    window.location.href = "booking_success.php?id=" + bookingID;
+  };
+
+  // REAL RAZORPAY
+  document.getElementById("rzrPayBtn").onclick = async () => {
+    if (confirm('Confirm payment?')) {
+      if (amount <= 0) { alert("Invalid amount"); return; }
+
+      // Create order
+      let orderRes = await fetch("create_order.php", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({amount: amount, booking_id: bookingID})
+      });
+      orderRes = await orderRes.json();
+
+      const options = {
+        key: "YOUR_RAZORPAY_KEY_ID",
+        amount: orderRes.amount,
+        currency: "INR",
+        name: "ChaloNE Travel",
+        description: "Trip Payment",
+        order_id: orderRes.order_id,
+        handler: async function (res) {
+          // Verify payment
+          let verifyRes = await fetch("verify_payment.php", {
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({
+              razorpay_payment_id: res.razorpay_payment_id,
+              razorpay_order_id: res.razorpay_order_id,
+              razorpay_signature: res.razorpay_signature,
+              booking_id: bookingID
+            })
+          });
+          verifyRes = await verifyRes.json();
+
+          if(verifyRes.success){
+            alert("Payment Success! ID: " + res.razorpay_payment_id);
+            window.location.href = "booking_success.php?id=" + bookingID;
+          } else {
+            alert("Payment verification failed: " + verifyRes.error);
+          }
+        }
+      };
+
+  new Razorpay(options).open();
+    }
+  };
+</script>
+
+<!-- FAKE CARD POPUP -->
+<div class="popup-bg" id="cardPopup">
+  <div class="popup-box">
+    <h3>Enter Card Details</h3>
+    <input type="text" id="cardNumber" placeholder="Card Number" maxlength="16">
+    <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+    <input type="text" id="cardCVV" placeholder="CVV" maxlength="3">
+    <input type="text" id="cardName" placeholder="Cardholder Name">
+    <button class="pay-btn" id="fakeCardPay">Pay Now</button>
+    <button class="pay-btn" onclick="closeCard()" style="background:#ccc; color:#000;">Cancel</button>
+  </div>
+</div>
+
+</body>
+</html>
