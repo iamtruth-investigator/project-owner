@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Message for You 💌</title>
+<style>
+:root{--pink:#ffdce8;--ink:#594653;--rose:#f28eae}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:var(--ink);background:linear-gradient(145deg,#fff0f5,#e9f3ff);min-height:100vh;overflow-x:hidden}
+main{max-width:900px;margin:auto;padding:24px 16px 50px;text-align:center}
+h1{font-size:clamp(2rem,7vw,3.6rem);margin:16px 0 6px;color:#a95c7d}
+.sub{margin:0 0 20px;font-size:1.05rem}
+.scene{position:relative;overflow:hidden;border:5px solid #fff;border-radius:28px;background:linear-gradient(#a9c9e8 0 56%,#f8d9df 56%);height:360px;box-shadow:0 15px 40px #b98da533}
+.sun{position:absolute;right:12%;top:35px;width:65px;height:65px;background:#fff0ba;border-radius:50%;box-shadow:0 0 40px #fff0ba}
+.cloud{position:absolute;font-size:42px;opacity:.8;animation:drift 18s linear infinite}.c1{top:45px;left:-80px}.c2{top:110px;left:50%;animation-duration:25s}
+.road{position:absolute;bottom:0;height:90px;width:100%;background:#7f8795}.road:after{content:"";position:absolute;top:42px;left:0;width:100%;border-top:4px dashed #fff;opacity:.8}
+.bus{position:absolute;bottom:65px;left:8%;font-size:100px;filter:drop-shadow(0 8px 3px #5555);animation:bus 5s ease-in-out infinite alternate}
+.window{position:absolute;right:8%;bottom:90px;width:185px;height:170px;border:10px solid #fff;border-radius:12px;background:linear-gradient(#293a62,#f7a7bd);box-shadow:0 5px 20px #5554}
+.girl{position:absolute;bottom:2px;left:57px;font-size:82px}.moon{position:absolute;right:20px;top:12px;font-size:28px}
+.boy{position:absolute;left:29%;bottom:93px;font-size:54px;z-index:2;animation:peek 3s infinite alternate}
+.pigeon{position:absolute;left:34%;top:35%;font-size:42px;z-index:5;animation:fly 5s ease-in-out infinite}
+.letter{background:#fffdf8;border:1px solid #f3c6d5;border-radius:18px;padding:20px;margin:22px auto;max-width:600px;box-shadow:0 8px 25px #b98da522}
+.names{display:grid;gap:8px;text-align:left;margin:12px auto 20px;max-width:420px}.names label{font-size:.95rem}.names input{width:100%;border:1px solid #e8b8ca;border-radius:12px;padding:12px;font:16px Georgia;color:var(--ink);background:#fffafd}textarea{width:100%;min-height:90px;border:1px solid #e8b8ca;border-radius:12px;padding:13px;font:16px Georgia;color:var(--ink);resize:vertical;background:#fffafd}
+button{border:0;border-radius:30px;background:#e98eae;color:white;padding:12px 20px;font-size:16px;cursor:pointer;margin:8px 4px;box-shadow:0 5px 12px #d889a744}
+button:hover{transform:translateY(-2px)}.messages{display:grid;gap:10px;text-align:left}.msg{padding:13px 16px;border-radius:16px;background:#fff;max-width:85%;box-shadow:0 3px 12px #0000000a}.msg.you{margin-left:auto;background:#ffe2ec}.tiny{font-size:.85rem;opacity:.7}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:rise 7s linear forwards}
+@keyframes bus{to{left:13%}}@keyframes peek{to{transform:translateY(-8px) rotate(3deg)}}@keyframes fly{0%{left:34%;top:38%;transform:rotate(-8deg)}50%{left:68%;top:18%;transform:rotate(8deg)}100%{left:78%;top:40%;transform:rotate(-5deg)}}
+@keyframes drift{to{transform:translateX(110vw)}}@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media(max-width:560px){.scene{height:300px}.bus{font-size:78px;left:2%}.window{width:145px;height:145px;right:5%;bottom:90px}.girl{left:40px;font-size:68px}.boy{left:25%;font-size:42px;bottom:94px}.pigeon{font-size:32px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Somewhere, a message is flying to you 💌</h1>
+<p class="sub">A tiny little world, just for us.</p>
+<section class="scene" aria-label="An anime-inspired boy on a bus sending a letter to a girl by her bedroom window">
+<div class="sun"></div><div class="cloud c1">☁️</div><div class="cloud c2">☁️</div>
+<div class="window"><div class="moon">🌙</div><div class="girl">👧🏻</div></div>
+<div class="boy">🧑🏻</div><div class="bus">🚌</div><div class="pigeon">🕊️</div><div class="road"></div>
+</section>
+<div class="letter">
+<div style="font-size:30px">🕊️ 💗</div>
+<h2>First, choose your names 💕</h2>
+<p class="tiny">The boy can enter his own name, and the girl can enter hers.</p>
+<div class="names">
+  <label for="boyName">🧑🏻 Boy's name</label>
+  <input id="boyName" maxlength="24" placeholder="Enter his name">
+  <label for="girlName">👧🏻 Girl's name</label>
+  <input id="girlName" maxlength="24" placeholder="Enter her name">
+  <button onclick="saveNames()">Save our names 💗</button>
+  <p id="nameStatus" class="tiny">Your names will appear on the letters.</p>
+</div>
+<h2>Send a little letter</h2>
+<p class="tiny">Write something sweet. The pigeon will carry it across the sky.</p>
+<textarea id="message" placeholder="Hey... I wanted to tell you something 🌷"></textarea><br>
+<button onclick="send()">Boy sends with a pigeon 🕊️</button>
+<button onclick="reply()">Girl sends a reply 💌</button>
+<div id="messages" class="messages" style="margin-top:18px"></div>
+<p class="tiny">Made with a little courage and lots of sweetness ✨</p>
+</div>
+</main>
+<script>
+function getNames(){return {boy:document.getElementById('boyName').value.trim()||'Boy',girl:document.getElementById('girlName').value.trim()||'Girl'};}
+function saveNames(){const n=getNames();document.getElementById('nameStatus').textContent=`Lovely! ${n.boy} and ${n.girl} are ready to send letters. 💗`;}
+function add(text,who,isBoy){const box=document.createElement('div');box.className='msg '+(isBoy?'you':'');const label=document.createElement('b');label.textContent=who;const safe=document.createElement('span');safe.textContent=text;box.appendChild(label);box.appendChild(document.createElement('br'));box.appendChild(safe);document.getElementById('messages').appendChild(box);}
+function send(){const t=document.getElementById('message').value.trim();if(!t)return;const n=getNames();add('🕊️ '+t,n.boy,true);document.getElementById('message').value='';puff();}
+function reply(){const t=document.getElementById('message').value.trim();if(!t)return;const n=getNames();add('💌 '+t,n.girl,false);document.getElementById('message').value='';puff();}
+function puff(){for(let i=0;i<9;i++){const h=document.createElement('div');h.className='heart';h.textContent=['💗','💕','✨','🌸'][i%4];h.style.left=Math.random()*95+'vw';h.style.animationDelay=(Math.random()*.7)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),7500)}}
+</script>
+</body></html>
